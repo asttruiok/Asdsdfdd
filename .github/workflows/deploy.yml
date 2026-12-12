@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - site.zip
+      - config.js
       - .github/workflows/deploy.yml
   workflow_dispatch:
 
@@ -29,6 +30,7 @@ jobs:
         run: |
           mkdir public
           unzip -q site.zip -d public
+          if [ -f config.js ]; then cp config.js public/assets/config.js; fi
           touch public/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
